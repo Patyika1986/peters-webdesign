@@ -18,7 +18,7 @@
   const details=['Name: '+data.name,'E-Mail für Ihre Antwort: '+data.email,'Leistung: '+(data.service||'Webdesign'),'Unternehmen: '+(data.company||'–'),'Telefon: '+(data.phone||'–'),'Anfragereferenz: '+data.submissionId,'',data.message].join('\n');
   pending=true;
   try{const response=await fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...settings,template_params:{name:data.name,message:details}}),signal:AbortSignal.timeout(15000)});
-   const result=await response.text();if(response.status!==200||result.trim()!=='OK')throw Error('Der Versand konnte nicht bestätigt werden. Ihre Eingaben bleiben erhalten. Bitte versuchen Sie es später erneut oder kontaktieren Sie Peter direkt.');lastSent=Date.now();return {ok:true,status:'accepted',receiptId:data.submissionId};
+   const result=await response.text();if(response.status!==200||result.trim()!=='OK')throw Error('Der Versand konnte nicht bestätigt werden. Ihre Eingaben bleiben erhalten. Bitte versuchen Sie es später erneut oder kontaktieren Sie Peter direkt.');lastSent=Date.now();try{globalThis.PetersAnalytics?.accepted(data.submissionId)}catch{}return {ok:true,status:'accepted',receiptId:data.submissionId};
   }finally{pending=false}
  }};
 })();

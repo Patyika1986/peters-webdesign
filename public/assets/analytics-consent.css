@@ -1,0 +1,23 @@
+/* Shared consent dialog styles for independent industry examples. */
+.consent-layer{position:fixed;inset:0;z-index:200;background:#17243a80;backdrop-filter:blur(5px);display:grid;place-items:center;padding:25px;overflow:auto}
+.consent-panel{background:#fff;border-radius:25px;box-shadow:0 25px 80px #10203e35;padding:35px;max-width:700px;max-height:85vh;overflow:auto;color:#1d1d1f;position:relative}
+.consent-panel h2{font-size:31px;line-height:1.25;letter-spacing:-1px;margin:0 0 25px}
+.consent-panel p{font-size:18px;line-height:1.8;color:#7b8494}
+.consent-close{position:absolute;right:18px;top:15px;background:none;border:0;font-size:22px;min-width:44px;min-height:44px;color:#8791a0}
+.consent-choice{display:flex;align-items:start;gap:13px;padding:20px 0;border-block:1px solid #dbe2ed;font-size:18px;line-height:1.7}
+.consent-choice input{width:21px;height:21px;margin-top:5px;accent-color:#0071e3;flex-shrink:0}
+.consent-choice strong{font-size:19px;font-weight:550;display:block;margin-bottom:5px}
+.consent-actions{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:25px}
+.consent-actions button{border:1px solid #bdcee5;border-radius:25px;background:#f3f6fb;color:#25496f;padding:13px 20px;font:18px/1.5 'Atkinson Hyperlegible',Arial,sans-serif;min-height:48px;cursor:pointer}
+.consent-panel .consent-save{grid-column:1/-1;background:#0071e3;color:#fff;border-color:#0071e3}
+.consent-panel .small{font-size:16px;line-height:1.8}
+.consent-panel a{color:#0071e3}
+.consent-panel [hidden],.consent-layer[hidden]{display:none!important}
+body.consent-open{overflow:hidden}
+.consent-layer{padding:18px}
+.consent-panel{padding:30px 25px;max-height:90vh}
+.consent-panel h2{font-size:29px;padding-right:30px}
+.consent-actions{grid-template-columns:1fr}
+.consent-panel .consent-save{grid-column:1}
+.consent-actions button{font-size:18px}
+.consent-panel p{font-size:18px}
