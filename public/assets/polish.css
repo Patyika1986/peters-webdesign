@@ -57,3 +57,6 @@ body.motion-paused .pw-steps>li,body.motion-paused :where(.button,.btn),body.pau
 
 /* Longer agency name; retain readable two-line wordmark. */
 .brand{flex-shrink:0;white-space:nowrap}.brand>span{font-size:.67em;letter-spacing:-.025em}
+
+/* Center the constrained introductory copy within the hero. */
+.intro-content .hero-description{margin-inline:auto;text-align:center}.intro-content .location-pill{text-align:center}
