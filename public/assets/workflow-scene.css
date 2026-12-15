@@ -1,0 +1,22 @@
+/* Decorative process illustration, synchronized in both device frames. */
+.experience{--flow-chaos:1}
+.flow-workspace{height:calc(100% - 25px);background:var(--sample-bg);color:var(--sample-ink);padding:3%;overflow:hidden;container-type:inline-size}
+.flow-top{display:flex;align-items:center;justify-content:space-between;padding-bottom:3%;border-bottom:1px solid #30234319}
+.flow-wordmark{font-size:clamp(9px,3cqw,25px);font-weight:700;letter-spacing:-.04em}.flow-wordmark>span,.flow-phone-brand>span{color:var(--sample-deep)}
+.flow-example{font-size:clamp(5px,1.3cqw,11px);letter-spacing:.1em;opacity:.65}
+.flow-layout{display:grid;grid-template-columns:22% 1fr;gap:4%;height:86%;padding-top:4%}
+.flow-sidebar{display:flex;flex-direction:column;gap:6%;font-size:clamp(6px,1.7cqw,14px);position:relative;padding-right:10%;border-right:1px solid #30234319}
+.flow-sidebar>span{padding:7% 9%}.flow-selected{background:#ffffffa8;border-radius:6px;font-weight:700}.flow-sidebar-mark{margin-top:auto;font-size:.8em;opacity:.65;padding:9%}
+.flow-kicker{font-size:clamp(5px,1.3cqw,11px);letter-spacing:.08em;margin:0 0 2%}.flow-main h3{font-size:clamp(11px,3.8cqw,32px);line-height:1.15;letter-spacing:-.045em;margin:0 0 6%;font-weight:650}
+.flow-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;gap:2cqw;perspective:700px}
+.flow-card{--dx:0px;--dy:0px;--turn:0deg;display:flex;align-items:center;gap:8%;min-width:0;background:#ffffffec;border:1px solid #ffffff;border-radius:9px;padding:8% 7%;box-shadow:0 3px 12px #30234309;transform:translate(calc(var(--flow-chaos)*var(--dx)),calc(var(--flow-chaos)*var(--dy))) rotate(calc(var(--flow-chaos)*var(--turn)));will-change:transform}
+.flow-card-1{--dx:-12%;--dy:35%;--turn:-12deg}.flow-card-2{--dx:10%;--dy:-12%;--turn:14deg}.flow-card-3{--dx:18%;--dy:30%;--turn:10deg}.flow-card-4{--dx:-14%;--dy:45%;--turn:-14deg}
+.flow-symbol{display:grid;place-items:center;flex-shrink:0;width:22%;aspect-ratio:1;border-radius:7px;background:var(--sample-bg);color:var(--sample-deep);font-size:clamp(11px,3cqw,24px)}
+.flow-card>div{min-width:0}.flow-card strong{display:block;font-size:clamp(7px,2.1cqw,18px);line-height:1.25}.flow-card>div>span{display:block;font-size:clamp(5px,1.3cqw,11px);line-height:1.4;margin-top:8%;opacity:.7}.flow-check{margin-left:auto;color:var(--sample-deep);font-size:clamp(7px,1.8cqw,15px);opacity:calc(1 - var(--flow-chaos))}
+.flow-connected{display:flex;gap:8px;align-items:center;font-size:clamp(6px,1.7cqw,14px);margin-top:5%;opacity:calc(1 - var(--flow-chaos));transform:translateY(calc(var(--flow-chaos)*8px))}.flow-connected>span{background:var(--sample-deep);color:#fff;border-radius:50%;padding:0 5px}
+.phone-workflow{container-type:inline-size;height:100%;padding-top:3%;overflow:hidden}.flow-phone-brand{font-size:clamp(7px,13cqw,22px);font-weight:700;letter-spacing:-.05em}.flow-phone-label{font-size:clamp(4px,4.7cqw,9px);letter-spacing:.08em;margin:14% 0 5%;line-height:1.4}
+.phone-device .phone-workflow h3{font-size:clamp(9px,16cqw,27px);line-height:1.1;margin:0 0 14%;letter-spacing:-.04em}
+.flow-phone-list{display:grid;gap:8px;gap:5cqw}.flow-phone-card{display:flex;align-items:center;gap:7%;background:#fffffff0;border:1px solid #fff;border-radius:6px;padding:10% 7%;font-size:clamp(5px,7cqw,13px);line-height:1.3;transform:translateX(calc(var(--flow-chaos)*-8%)) rotate(calc(var(--flow-chaos)*-7deg));will-change:transform}.flow-phone-card:nth-child(2){transform:translateX(calc(var(--flow-chaos)*10%)) rotate(calc(var(--flow-chaos)*8deg))}.flow-phone-card:nth-child(3){transform:translateX(calc(var(--flow-chaos)*-5%)) rotate(calc(var(--flow-chaos)*-5deg))}.flow-phone-card>span{color:var(--sample-deep)}.flow-phone-card>i{font-style:normal;color:var(--sample-deep);margin-left:auto;opacity:calc(1 - var(--flow-chaos))}.flow-phone-status{font-size:clamp(4px,5.5cqw,10px);line-height:1.5;margin-top:12%;opacity:calc(1 - var(--flow-chaos));text-align:center}.flow-phone-status>span{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--sample-deep);margin-right:3px}
+.motion-paused .experience{--flow-chaos:0!important}
+@media(max-width:720px){.flow-workspace{height:calc(100% - 16px)}.flow-card{border-radius:5px}.flow-sidebar-mark{display:none}.flow-example{letter-spacing:0}.flow-connected{gap:3px}.flow-phone-card{border-radius:4px}}
+@media(prefers-reduced-motion:reduce){.experience{--flow-chaos:0!important}.flow-card,.flow-phone-card{will-change:auto}}
