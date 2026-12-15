@@ -22,7 +22,10 @@ export default async function handler(req, res) {
       body = Buffer.concat(chunks);
     }
     const env = {...process.env};
-    env.PUBLIC_SITE_ORIGIN ||= 'https://peters-digital-factory.de';
+    env.PUBLIC_SITE_ORIGIN = 'https://peters-digital-factory.de';
+    // Index only the public production domain; keep Vercel previews out of search.
+    env.PUBLIC_INDEXABLE = process.env.VERCEL_ENV === 'production' &&
+      ['peters-digital-factory.de', 'www.peters-digital-factory.de'].includes(url.hostname) ? 'true' : 'false';
     const response = await worker.fetch(new Request(url, {method, headers, body}), env);
     res.statusCode = response.status;
     response.headers.forEach((value, name) => res.setHeader(name, value));
