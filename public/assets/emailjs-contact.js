@@ -18,7 +18,15 @@
   const details=['Name: '+data.name,'E-Mail für Ihre Antwort: '+data.email,'Leistung: '+(data.service||'Webdesign'),'Unternehmen: '+(data.company||'–'),'Telefon: '+(data.phone||'–'),'Anfragereferenz: '+data.submissionId,'',data.message].join('\n');
   pending=true;
   try{const response=await fetch('https://api.emailjs.com/api/v1.0/email/send',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...settings,template_params:{name:data.name,message:details}}),signal:AbortSignal.timeout(15000)});
-   const result=await response.text();if(response.status!==200||result.trim()!=='OK')throw Error('Der Versand konnte nicht bestätigt werden. Ihre Eingaben bleiben erhalten. Bitte versuchen Sie es später erneut oder kontaktieren Sie Peter direkt.');lastSent=Date.now();try{globalThis.PetersAnalytics?.accepted(data.submissionId)}catch{}return {ok:true,status:'accepted',receiptId:data.submissionId};
+   const result=await response.text();if(response.status!==200||result.trim()!=='OK')throw Error('Der Versand konnte nicht bestätigt werden. Ihre Eingaben bleiben erhalten. Bitte versuchen Sie es später erneut oder kontaktieren Sie Peter direkt.');lastSent=Date.now();
+   // Only copy accepted inquiries on the live site. A CRM outage must never cause a duplicate email.
+   if(['peters-digital-factory.de','www.peters-digital-factory.de'].includes(globalThis.location?.hostname)){
+    try{
+     const {name,email,phone,company,service,message,submissionId}=data;
+     await fetch('https://aquise-theta.vercel.app/api/inbox',{method:'POST',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,body:JSON.stringify({name,email,phone,company,service,message,submissionId}),signal:AbortSignal.timeout(6000)});
+    }catch{}
+   }
+   try{globalThis.PetersAnalytics?.accepted(data.submissionId)}catch{}return {ok:true,status:'accepted',receiptId:data.submissionId};
   }finally{pending=false}
  }};
 })();
